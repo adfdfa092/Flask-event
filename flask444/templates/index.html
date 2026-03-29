@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Планувальник</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Планувальник</h1>
+
+    <form method="POST">
+        <input type="text" name="task" placeholder="Назва завдання" required>
+        <input type="date" name="date">
+        <input type="time" name="time">
+
+        <select name="priority">
+            <option value="Низький">Низький</option>
+            <option value="Середній">Середній</option>
+            <option value="Високий">Високий</option>
+        </select>
+
+        <button type="submit">Додати</button>
+    </form>
+
+    <ul>
+        {% for t in tasks %}
+        <li>
+            <strong>{{ t.task }}</strong>
+            {% if t.date %} | {{ t.date }}{% endif %}
+            {% if t.time %} | {{ t.time }}{% endif %}
+            | {{ t.priority }}
+
+            <form method="POST" action="{{ url_for('delete_task', task_id=t.id) }}" style="display:inline;">
+                <button type="submit">Видалити</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
